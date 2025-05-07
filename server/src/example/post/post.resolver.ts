@@ -2,8 +2,8 @@ import { builder } from '~/setup/graphql/builder';
 import { hasValidOrganisationRole } from '~/src/utils/authorisation';
 import { GraphQLError } from '~/src/utils/error';
 import { User } from '../../user/user.resolver';
-import * as userService from '../../user/user.service';
-import * as postService from './post.service';
+import * as userController from '../../user/user.controller';
+import * as postController from './post.controller';
 
 const Post = builder.simpleObject('Post', {
   fields: (t) => ({
@@ -22,7 +22,7 @@ export function setupResolvers() {
       nullable: true,
       args: { id: t.arg.string() },
       resolve: async (_, args, ctx) => {
-        return postService.getPost(ctx.db, {
+        return postController.getPost(ctx.db, {
           id: args.id,
           organisationId: ctx.organisationId,
         });
@@ -35,7 +35,7 @@ export function setupResolvers() {
       type: User,
       nullable: true,
       resolve: async (parent, _, ctx) => {
-        return userService.getOrgUser(ctx.db, {
+        return userController.getOrgUser(ctx.db, {
           id: parent.authorId,
           organisationId: ctx.organisationId,
         });
@@ -48,7 +48,7 @@ export function setupResolvers() {
       type: [Post],
       args: { search: t.arg.string({ required: false }) },
       resolve: async (_, args, ctx) => {
-        return postService.getPosts(ctx.db, {
+        return postController.getPosts(ctx.db, {
           ...args,
           organisationId: ctx.organisationId,
         });
@@ -65,7 +65,7 @@ export function setupResolvers() {
           throw GraphQLError.forbidden();
         }
 
-        return postService.createPost(ctx.db, {
+        return postController.createPost(ctx.db, {
           ...args,
           authorId: ctx.user.id,
           organisationId: ctx.organisationId,

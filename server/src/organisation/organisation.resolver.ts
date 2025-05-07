@@ -1,6 +1,6 @@
 import { builder } from '~/setup/graphql/builder';
 import { GraphQLError } from '~/src/utils/error';
-import * as organisationService from './organisation.service';
+import * as organisationController from './organisation.controller';
 
 const Organisation = builder.simpleObject('Organisation', {
   fields: (t) => ({
@@ -22,7 +22,7 @@ export function setupResolvers() {
           );
         }
 
-        return organisationService.getOrganisation(ctx.db, args.id);
+        return organisationController.getOrganisation(ctx.db, args.id);
       },
     })
   );
@@ -32,7 +32,7 @@ export function setupResolvers() {
       type: [Organisation],
       nullable: true,
       resolve: async (_, __, ctx) => {
-        const organisations = await organisationService.getUserOrganisations(
+        const organisations = await organisationController.getUserOrganisations(
           ctx.db,
           ctx.user.id
         );

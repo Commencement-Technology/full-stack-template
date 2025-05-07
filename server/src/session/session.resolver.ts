@@ -2,8 +2,8 @@ import { config } from '~/src/utils/config';
 import { builder } from '~/setup/graphql/builder';
 import { GraphQLError } from '~/src/utils/error';
 import { User } from '../user/user.resolver';
-import * as userService from '../user/user.service';
-import * as sessionService from './session.service';
+import * as userController from '../user/user.controller';
+import * as sessionController from './session.controller';
 
 export function setupResolvers() {
   builder.queryField('me', (t) =>
@@ -11,7 +11,7 @@ export function setupResolvers() {
       type: User,
       nullable: true,
       resolve: async (_, __, ctx) => {
-        return userService.getUser(ctx.db, ctx.user.id);
+        return userController.getUser(ctx.db, ctx.user.id);
       },
     })
   );
@@ -31,7 +31,7 @@ export function setupResolvers() {
       },
       resolve: async (_, args, ctx) => {
         const { cookie } = await wrapLogin(
-          sessionService.login(ctx.db, { auth: ctx.auth, ...args })
+          sessionController.login(ctx.db, { auth: ctx.auth, ...args })
         );
 
         ctx.reply.setCookie(cookie.name, cookie.value, cookie.attributes);
@@ -78,7 +78,7 @@ export function setupResolvers() {
       },
       resolve: async (_, args, ctx) => {
         const { sessionId } = await wrapLogin(
-          sessionService.tokenLogin(ctx.db, { auth: ctx.auth, ...args })
+          sessionController.tokenLogin(ctx.db, { auth: ctx.auth, ...args })
         );
 
         return { sessionId };
@@ -128,7 +128,7 @@ async function wrapLogin<T>(loginPromise: Promise<T>) {
 
   if (result.status === 'rejected') {
     if (
-      result.reason instanceof sessionService.LoginError &&
+      result.reason instanceof sessionController.LoginError &&
       result.reason.name === 'LoginError'
     ) {
       const { status, message } = result.reason;
