@@ -1,17 +1,23 @@
+import { AuthenticatedContext } from '~/setup/graphql/types';
+import { checkOrganisationMembership } from '../utils/authorisation';
 import * as userService from './user.service';
 import { GraphQlContext } from '~/setup/graphql/server';
 
 export async function getOrgUsers(
-  ctx: GraphQlContext,
+  ctx: AuthenticatedContext,
   params: { organisationId: string }
 ) {
+  await checkOrganisationMembership(ctx);
+
   return await userService.getOrgUsers(ctx.db, params);
 }
 
 export async function getOrgUser(
-  ctx: GraphQlContext,
+  ctx: AuthenticatedContext,
   params: { id: string; organisationId: string }
 ) {
+  await checkOrganisationMembership(ctx);
+
   return await userService.getOrgUser(ctx.db, params);
 }
 

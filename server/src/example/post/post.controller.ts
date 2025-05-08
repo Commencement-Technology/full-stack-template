@@ -1,25 +1,30 @@
+import { checkOrganisationMembership } from '~/src/utils/authorisation';
 import * as postService from './post.service';
-import { GraphQlContext } from '~/setup/graphql/server';
+import { AuthenticatedContext } from '~/setup/graphql/types';
 
 export async function getPosts(
-  ctx: GraphQlContext,
+  ctx: AuthenticatedContext,
   params: {
     organisationId?: string | null;
     search?: string | null;
   }
 ) {
+  await checkOrganisationMembership(ctx);
+
   return await postService.getPosts(ctx.db, params);
 }
 
 export async function getPost(
-  ctx: GraphQlContext,
+  ctx: AuthenticatedContext,
   params: { id: string; organisationId?: string | null }
 ) {
+  await checkOrganisationMembership(ctx);
+
   return await postService.getPost(ctx.db, params);
 }
 
 export async function createPost(
-  ctx: GraphQlContext,
+  ctx: AuthenticatedContext,
   values: {
     title: string;
     content: string;
@@ -27,5 +32,7 @@ export async function createPost(
     organisationId: string;
   }
 ) {
+  await checkOrganisationMembership(ctx);
+
   return await postService.createPost(ctx.db, values);
 }

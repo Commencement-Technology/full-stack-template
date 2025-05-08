@@ -2,10 +2,10 @@ import { fastifyPlugin } from 'fastify-plugin';
 import { v4 as uuidv4 } from 'uuid';
 
 import { type ServerInstance } from './server';
-import { getDb } from '~/db';
 import { log } from '~/src/utils/log';
 import { getAuth } from '~/src/utils/authentication';
 import { getStringHeader } from '~/src/utils/request';
+import { getDb } from '~/db';
 
 export const contextPlugin = fastifyPlugin(async (server: ServerInstance) => {
   server.addHook('onRequest', async (request) => {
