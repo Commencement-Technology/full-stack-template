@@ -1,28 +1,27 @@
-import { type DrizzleDb } from '~/db';
 import * as userService from './user.service';
 
 export async function getOrgUsers(
-  db: DrizzleDb,
+  ctx: GraphQlContext,
   params: { organisationId: string }
 ) {
-  return await userService.getOrgUsers(db, params);
+  return await userService.getOrgUsers(ctx.db, params);
 }
 
 export async function getOrgUser(
-  db: DrizzleDb,
+  ctx: GraphQlContext,
   params: { id: string; organisationId: string }
 ) {
-  return await userService.getOrgUser(db, params);
+  return await userService.getOrgUser(ctx.db, params);
 }
 
-export async function getUser(db: DrizzleDb, id: string) {
-  return await userService.getUser(db, id);
+export async function getUser(ctx: GraphQlContext, id: string) {
+  return await userService.getUser(ctx.db, id);
 }
 
-export function getUserByEmail(db: DrizzleDb, email: string) {
-  return userService.getUserByEmail(db, email);
+export function getUserByEmail(ctx: GraphQlContext, email: string) {
+  return userService.getUserByEmail(ctx.db, email);
 }
 
-export function updateUserLastLogin(db: DrizzleDb, userId: string) {
-  return userService.updateUserLastLogin(db, userId);
+export function updateUserLastLogin(ctx: GraphQlContext, userId: string) {
+  return userService.updateUserLastLogin(ctx.db, userId);
 }

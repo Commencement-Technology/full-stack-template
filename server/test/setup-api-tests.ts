@@ -80,7 +80,7 @@ declare global {
 
 // Helpers
 
-const testPassword = 'wWAoQPsZRwa28XsqNrEuUa4iJf';
+const testPassword = 'password';
 
 async function setupUser(
   db: DrizzleDb,

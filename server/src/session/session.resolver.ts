@@ -12,7 +12,7 @@ export function setupResolvers() {
       type: User,
       nullable: true,
       resolve: async (_, __, ctx) => {
-        return userController.getUser(ctx.db, ctx.user.id);
+        return userController.getUser(ctx, ctx.user.id);
       },
     })
   );
@@ -32,7 +32,7 @@ export function setupResolvers() {
       },
       resolve: async (_, args, ctx) => {
         const { cookie } = await wrapLogin(
-          sessionController.login(ctx.db, { auth: ctx.auth, ...args })
+          sessionController.login(ctx, { auth: ctx.auth, ...args })
         );
 
         ctx.reply.setCookie(cookie.name, cookie.value, cookie.attributes);
@@ -79,7 +79,7 @@ export function setupResolvers() {
       },
       resolve: async (_, args, ctx) => {
         const { sessionId } = await wrapLogin(
-          sessionController.tokenLogin(ctx.db, { auth: ctx.auth, ...args })
+          sessionController.tokenLogin(ctx, { auth: ctx.auth, ...args })
         );
 
         return { sessionId };

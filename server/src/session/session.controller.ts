@@ -1,6 +1,5 @@
 import type { Cookie } from 'lucia';
 
-import { type DrizzleDb } from '~/db';
 import * as sessionService from './session.service';
 
 /**
@@ -8,10 +7,10 @@ import * as sessionService from './session.service';
  * This should be used for web apps.
  */
 export async function login(
-  db: DrizzleDb,
+  ctx: GraphQlContext,
   credentials: sessionService.LoginOptions
 ): Promise<{ cookie: Cookie }> {
-  return await sessionService.login(db, credentials);
+  return await sessionService.login(ctx.db, credentials);
 }
 
 /**
@@ -19,8 +18,8 @@ export async function login(
  * This should be used for mobile apps.
  */
 export async function tokenLogin(
-  db: DrizzleDb,
+  ctx: GraphQlContext,
   credentials: sessionService.LoginOptions
 ) {
-  return await sessionService.tokenLogin(db, credentials);
+  return await sessionService.tokenLogin(ctx.db, credentials);
 }

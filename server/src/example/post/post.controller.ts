@@ -7,14 +7,14 @@ export async function getPosts(
     search?: string | null;
   }
 ) {
-  return await postService.getPosts(db, params);
+  return await postService.getPosts(ctx.db, params);
 }
 
 export async function getPost(
   ctx: GraphQlContext,
   params: { id: string; organisationId?: string | null }
 ) {
-  return await postService.getPost(db, params);
+  return await postService.getPost(ctx.db, params);
 }
 
 export async function createPost(
@@ -26,5 +26,5 @@ export async function createPost(
     organisationId: string;
   }
 ) {
-  return await postService.createPost(db, values);
+  return await postService.createPost(ctx.db, values);
 }
