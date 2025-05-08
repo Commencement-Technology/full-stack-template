@@ -22,7 +22,7 @@ export function setupResolvers() {
       nullable: true,
       args: { id: t.arg.string() },
       resolve: async (_, args, ctx) => {
-        return postController.getPost(ctx.db, {
+        return postController.getPost(ctx, {
           id: args.id,
           organisationId: ctx.organisationId,
         });
@@ -35,7 +35,7 @@ export function setupResolvers() {
       type: User,
       nullable: true,
       resolve: async (parent, _, ctx) => {
-        return userController.getOrgUser(ctx.db, {
+        return userController.getOrgUser(ctx, {
           id: parent.authorId,
           organisationId: ctx.organisationId,
         });
@@ -48,7 +48,7 @@ export function setupResolvers() {
       type: [Post],
       args: { search: t.arg.string({ required: false }) },
       resolve: async (_, args, ctx) => {
-        return postController.getPosts(ctx.db, {
+        return postController.getPosts(ctx, {
           ...args,
           organisationId: ctx.organisationId,
         });
@@ -65,7 +65,7 @@ export function setupResolvers() {
           throw GraphQLError.forbidden();
         }
 
-        return postController.createPost(ctx.db, {
+        return postController.createPost(ctx, {
           ...args,
           authorId: ctx.user.id,
           organisationId: ctx.organisationId,

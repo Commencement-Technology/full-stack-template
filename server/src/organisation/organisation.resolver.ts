@@ -22,7 +22,7 @@ export function setupResolvers() {
           );
         }
 
-        return organisationController.getOrganisation(ctx.db, args.id);
+        return organisationController.getOrganisation(ctx, args.id);
       },
     })
   );
@@ -33,7 +33,7 @@ export function setupResolvers() {
       nullable: true,
       resolve: async (_, __, ctx) => {
         const organisations = await organisationController.getUserOrganisations(
-          ctx.db,
+          ctx,
           ctx.user.id
         );
 

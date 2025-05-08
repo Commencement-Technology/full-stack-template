@@ -6,7 +6,7 @@ import { isValidPassword, isValidEmail } from '~/src/utils/validation';
 import * as userService from '../user/user.service';
 import * as orgService from '../organisation/organisation.service';
 
-type LoginOptions = {
+export type LoginOptions = {
   email: string;
   password: string;
   auth: Lucia; // Injected auth service from context

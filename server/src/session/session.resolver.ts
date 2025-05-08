@@ -4,6 +4,7 @@ import { GraphQLError } from '~/src/utils/error';
 import { User } from '../user/user.resolver';
 import * as userController from '../user/user.controller';
 import * as sessionController from './session.controller';
+import { LoginError } from './session.service';
 
 export function setupResolvers() {
   builder.queryField('me', (t) =>
@@ -128,7 +129,7 @@ async function wrapLogin<T>(loginPromise: Promise<T>) {
 
   if (result.status === 'rejected') {
     if (
-      result.reason instanceof sessionController.LoginError &&
+      result.reason instanceof LoginError &&
       result.reason.name === 'LoginError'
     ) {
       const { status, message } = result.reason;

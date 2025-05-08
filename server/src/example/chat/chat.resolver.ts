@@ -17,7 +17,7 @@ export function setupResolvers() {
     t.withAuth({ authenticated: true }).field({
       type: [Message],
       resolve: async (_, __, ctx) => {
-        return chatController.getChatMessages(ctx.db, ctx.user.id);
+        return chatController.getChatMessages(ctx, ctx.user.id);
       },
     })
   );
@@ -29,7 +29,7 @@ export function setupResolvers() {
       resolve: async (parent, _, ctx) => {
         if (!parent.authorId) return null;
 
-        return userController.getOrgUser(ctx.db, {
+        return userController.getOrgUser(ctx, {
           id: parent.authorId,
           organisationId: ctx.organisationId,
         });
