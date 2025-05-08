@@ -2,6 +2,7 @@ import type { Cookie } from 'lucia';
 
 import * as sessionService from './session.service';
 import { GraphQlContext } from '~/setup/graphql/server';
+import { LoginOptions } from '~/types/login';
 
 /**
  * Cookie-based login with email and password.
@@ -9,7 +10,7 @@ import { GraphQlContext } from '~/setup/graphql/server';
  */
 export async function login(
   ctx: GraphQlContext,
-  credentials: sessionService.LoginOptions
+  credentials: LoginOptions
 ): Promise<{ cookie: Cookie }> {
   return await sessionService.login(ctx.db, credentials);
 }
@@ -20,7 +21,7 @@ export async function login(
  */
 export async function tokenLogin(
   ctx: GraphQlContext,
-  credentials: sessionService.LoginOptions
+  credentials: LoginOptions
 ) {
   return await sessionService.tokenLogin(ctx.db, credentials);
 }

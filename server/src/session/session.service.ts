@@ -1,16 +1,11 @@
-import type { Cookie, Lucia } from 'lucia';
+import type { Cookie } from 'lucia';
 
 import { type DrizzleDb } from '~/db';
 import { comparePassword } from '~/src/utils/password';
 import { isValidPassword, isValidEmail } from '~/src/utils/validation';
 import * as userService from '../user/user.service';
 import * as orgService from '../organisation/organisation.service';
-
-export type LoginOptions = {
-  email: string;
-  password: string;
-  auth: Lucia; // Injected auth service from context
-};
+import { LoginOptions } from '~/types/login';
 
 /**
  * Cookie-based login with email and password.
