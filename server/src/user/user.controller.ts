@@ -1,4 +1,5 @@
 import * as userService from './user.service';
+import { GraphQlContext } from '~/setup/graphql/server';
 
 export async function getOrgUsers(
   ctx: GraphQlContext,

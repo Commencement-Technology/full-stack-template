@@ -1,4 +1,5 @@
 import * as organisationService from './organisation.service';
+import { GraphQlContext } from '~/setup/graphql/server';
 
 export async function getOrganisation(ctx: GraphQlContext, id: string) {
   return await organisationService.getOrganisation(ctx.db, id);

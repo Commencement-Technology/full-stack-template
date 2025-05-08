@@ -1,6 +1,7 @@
 import type { Cookie } from 'lucia';
 
 import * as sessionService from './session.service';
+import { GraphQlContext } from '~/setup/graphql/server';
 
 /**
  * Cookie-based login with email and password.

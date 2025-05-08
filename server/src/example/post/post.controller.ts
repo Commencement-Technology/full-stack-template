@@ -1,4 +1,5 @@
 import * as postService from './post.service';
+import { GraphQlContext } from '~/setup/graphql/server';
 
 export async function getPosts(
   ctx: GraphQlContext,
