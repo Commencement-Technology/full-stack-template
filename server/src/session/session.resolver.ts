@@ -3,7 +3,7 @@ import { builder } from '~/setup/graphql/builder';
 import { GraphQLError } from '~/src/utils/error';
 import { User } from '../user/user.resolver';
 import * as userController from '../user/user.controller';
-import * as sessionController from './session.controller';
+import * as sessionService from './session.service';
 import { LoginError } from './session.service';
 
 export function setupResolvers() {
@@ -32,7 +32,7 @@ export function setupResolvers() {
       },
       resolve: async (_, args, ctx) => {
         const { cookie } = await wrapLogin(
-          sessionController.login(ctx, { auth: ctx.auth, ...args })
+          sessionService.login(ctx.db, { auth: ctx.auth, ...args })
         );
 
         ctx.reply.setCookie(cookie.name, cookie.value, cookie.attributes);
@@ -79,7 +79,7 @@ export function setupResolvers() {
       },
       resolve: async (_, args, ctx) => {
         const { sessionId } = await wrapLogin(
-          sessionController.tokenLogin(ctx, { auth: ctx.auth, ...args })
+          sessionService.tokenLogin(ctx.db, { auth: ctx.auth, ...args })
         );
 
         return { sessionId };

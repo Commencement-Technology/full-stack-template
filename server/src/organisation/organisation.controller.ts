@@ -12,7 +12,6 @@ export async function getUserOrganisations(
   ctx: AuthenticatedContext,
   userId: string
 ) {
-  //tsekattu
   return await organisationService.getUserOrganisations(ctx.db, userId);
 }
 

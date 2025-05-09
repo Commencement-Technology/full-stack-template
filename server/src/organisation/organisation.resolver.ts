@@ -1,5 +1,4 @@
 import { builder } from '~/setup/graphql/builder';
-import { GraphQLError } from '~/src/utils/error';
 import * as organisationController from './organisation.controller';
 
 const Organisation = builder.simpleObject('Organisation', {
@@ -16,12 +15,6 @@ export function setupResolvers() {
       nullable: true,
       args: { id: t.arg.string() },
       resolve: async (_, args, ctx) => {
-        if (!ctx.userOrganisations.some((org) => org.id === args.id)) {
-          throw GraphQLError.forbidden(
-            'You do not have access to this organisation'
-          );
-        }
-
         return organisationController.getOrganisation(ctx, args.id);
       },
     })

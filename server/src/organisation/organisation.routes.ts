@@ -1,7 +1,7 @@
 import { Type } from '@sinclair/typebox';
 
 import { ServerInstance } from '~/setup/server';
-import * as organisationService from './organisation.service';
+import * as organisationController from './organisation.service';
 
 export async function organisationRoutes(server: ServerInstance) {
   server.route({
@@ -19,7 +19,7 @@ export async function organisationRoutes(server: ServerInstance) {
       },
     },
     handler: async (request) => {
-      const organisations = await organisationService.getUserOrganisations(
+      const organisations = await organisationController.getUserOrganisations(
         request.ctx.db,
         request.ctx.user?.id as string
       );
