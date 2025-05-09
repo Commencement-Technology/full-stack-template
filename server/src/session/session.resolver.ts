@@ -2,13 +2,12 @@ import { config } from '~/src/utils/config';
 import { builder } from '~/setup/graphql/builder';
 import { GraphQLError } from '~/src/utils/error';
 import { User } from '../user/user.resolver';
-import * as userController from '../user/user.controller';
+import { userController } from '../user/user.controller';
 import * as sessionService from './session.service';
-import { LoginError } from './session.service';
 
 export function setupResolvers() {
   builder.queryField('me', (t) =>
-    t.withAuth({ session: true }).field({
+    t.withAuth({ authenticated: true }).field({
       type: User,
       nullable: true,
       resolve: async (_, __, ctx) => {
@@ -129,7 +128,7 @@ async function wrapLogin<T>(loginPromise: Promise<T>) {
 
   if (result.status === 'rejected') {
     if (
-      result.reason instanceof LoginError &&
+      result.reason instanceof sessionService.LoginError &&
       result.reason.name === 'LoginError'
     ) {
       const { status, message } = result.reason;

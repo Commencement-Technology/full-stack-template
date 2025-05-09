@@ -1,5 +1,5 @@
 import { builder } from '~/setup/graphql/builder';
-import * as organisationController from './organisation.controller';
+import { organisationController } from './organisation.controller';
 
 const Organisation = builder.simpleObject('Organisation', {
   fields: (t) => ({
@@ -21,7 +21,7 @@ export function setupResolvers() {
   );
 
   builder.queryField('organisations', (t) =>
-    t.withAuth({ session: true }).field({
+    t.withAuth({ authenticated: true }).field({
       type: [Organisation],
       nullable: true,
       resolve: async (_, __, ctx) => {

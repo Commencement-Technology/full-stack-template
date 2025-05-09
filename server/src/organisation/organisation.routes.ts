@@ -1,7 +1,8 @@
 import { Type } from '@sinclair/typebox';
 
+import { withAuth } from '~/setup/auth';
 import { ServerInstance } from '~/setup/server';
-import * as organisationController from './organisation.service';
+import { organisationController } from './organisation.controller';
 
 export async function organisationRoutes(server: ServerInstance) {
   server.route({
@@ -18,9 +19,9 @@ export async function organisationRoutes(server: ServerInstance) {
         ),
       },
     },
-    handler: async (request) => {
+    handler: withAuth(async (request) => {
       const organisations = await organisationController.getUserOrganisations(
-        request.ctx.db,
+        request.ctx,
         request.ctx.user?.id as string
       );
 
@@ -28,6 +29,6 @@ export async function organisationRoutes(server: ServerInstance) {
         id: organisation.id,
         name: organisation.name,
       }));
-    },
+    }),
   });
 }

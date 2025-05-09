@@ -1,26 +1,26 @@
-import { AuthenticatedContext } from '~/setup/context';
+import { AuthenticatedContext, Context } from '~/setup/context';
 import { checkOrganisationMembership } from '../utils/authorisation';
-import * as organisationService from './organisation.service';
+import { organisationService } from './organisation.service';
 
-export async function getOrganisation(ctx: AuthenticatedContext, id: string) {
+async function getOrganisation(ctx: AuthenticatedContext, id: string) {
   await checkOrganisationMembership(ctx);
 
   return await organisationService.getOrganisation(ctx.db, id);
 }
 
-export async function getUserOrganisations(
-  ctx: AuthenticatedContext,
-  userId: string
-) {
+async function getUserOrganisations(ctx: AuthenticatedContext, userId: string) {
   return await organisationService.getUserOrganisations(ctx.db, userId);
 }
 
-export async function getUserOrganisationsWithRoles(
-  ctx: AuthenticatedContext,
-  userId: string
-) {
+async function getUserOrganisationsWithRoles(ctx: Context, userId: string) {
   return await organisationService.getUserOrganisationsWithRoles(
     ctx.db,
     userId
   );
 }
+
+export const organisationController = {
+  getOrganisation,
+  getUserOrganisations,
+  getUserOrganisationsWithRoles,
+};

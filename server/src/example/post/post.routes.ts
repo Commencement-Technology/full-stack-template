@@ -2,7 +2,7 @@ import { Type } from '@sinclair/typebox';
 
 import { withAuth } from '~/setup/auth';
 import { type ServerInstance } from '~/setup/server';
-import * as postController from '~/src/example/post/post.controller';
+import { postController } from '~/src/example/post/post.controller';
 
 export async function postRoutes(server: ServerInstance) {
   server.route({

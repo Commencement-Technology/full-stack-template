@@ -1,7 +1,7 @@
 import { builder } from '~/setup/graphql/builder';
 import { User } from '../../user/user.resolver';
-import * as userController from '../../user/user.controller';
-import * as chatController from './chat.controller';
+import { userController } from '../../user/user.controller';
+import { chatController } from './chat.controller';
 
 const Message = builder.simpleObject('Message', {
   fields: (t) => ({

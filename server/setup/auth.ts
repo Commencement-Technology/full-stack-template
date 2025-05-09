@@ -3,9 +3,8 @@ import { fastifyPlugin } from 'fastify-plugin';
 import cookie from '@fastify/cookie';
 
 import { type ServerInstance } from './server';
-import { getUserOrganisationsWithRoles } from '~/src/organisation/organisation.service';
+import { organisationController } from '~/src/organisation/organisation.controller';
 import { hasValidSession } from '~/src/utils/authentication';
-import { hasValidOrganisation } from '~/src/utils/authorisation';
 import { AuthenticatedRESTRequest } from './rest/types';
 
 export const authPlugin = fastifyPlugin(async (server: ServerInstance) => {
@@ -55,10 +54,11 @@ export const authPlugin = fastifyPlugin(async (server: ServerInstance) => {
      * for the user in the request context.
      */
     if (user) {
-      const userOrganisations = await getUserOrganisationsWithRoles(
-        request.ctx.db,
-        user.id
-      );
+      const userOrganisations =
+        await organisationController.getUserOrganisationsWithRoles(
+          request.ctx,
+          user.id
+        );
 
       request.ctx.user = user;
       request.ctx.userOrganisations = userOrganisations.map((row) => ({
@@ -75,20 +75,6 @@ export const authPlugin = fastifyPlugin(async (server: ServerInstance) => {
    * protect routes by adding a `onRequest: [server.{ensureSession,authenticate,etc}]`,
    * option to the route definition when creating new routes with `server.route`.
    */
-
-  // @ts-expect-error - `decorate` has type issues...
-  server.decorate('ensureSession', async (request, reply) => {
-    if (!hasValidSession(request.ctx)) {
-      reply.code(401).send('Unauthorized');
-    }
-  });
-
-  // @ts-expect-error - `decorate` has type issues...
-  server.decorate('ensureOrganisation', async (request, reply) => {
-    if (!hasValidOrganisation(request.ctx)) {
-      reply.code(401).send('Unauthorized');
-    }
-  });
 
   // @ts-expect-error - `decorate` has type issues...
   server.decorate('authenticate', async (request, reply) => {

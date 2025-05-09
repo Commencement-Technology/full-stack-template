@@ -1,9 +1,7 @@
 import { builder } from '~/setup/graphql/builder';
-import { hasValidOrganisationRole } from '~/src/utils/authorisation';
-import { GraphQLError } from '~/src/utils/error';
 import { User } from '../../user/user.resolver';
-import * as userController from '../../user/user.controller';
-import * as postController from './post.controller';
+import { userController } from '../../user/user.controller';
+import { postController } from './post.controller';
 
 const Post = builder.simpleObject('Post', {
   fields: (t) => ({
@@ -61,10 +59,6 @@ export function setupResolvers() {
       type: Post,
       args: { title: t.arg.string(), content: t.arg.string() },
       resolve: async (_, args, ctx) => {
-        if (!hasValidOrganisationRole(ctx, 'admin', 'manager')) {
-          throw GraphQLError.forbidden();
-        }
-
         return postController.createPost(ctx, {
           ...args,
           authorId: ctx.user.id,

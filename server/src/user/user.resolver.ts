@@ -1,5 +1,5 @@
 import { builder } from '~/setup/graphql/builder';
-import * as userController from './user.controller';
+import { userController } from './user.controller';
 
 export const User = builder.simpleObject('User', {
   fields: (t) => ({

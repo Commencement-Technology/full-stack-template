@@ -1,8 +1,7 @@
-import { type FastifyRequest } from 'fastify';
-
-import { getUserOrganisations } from '../organisation/organisation.service';
+import { organisationService } from '../organisation/organisation.service';
 import { AuthenticatedContext } from '~/setup/context';
 import { throwApiError } from './error';
+import { NonNullableField } from './types';
 
 export const ROLES = {
   ADMIN: 'admin',
@@ -12,19 +11,19 @@ export const ROLES = {
 
 export type Role = (typeof ROLES)[keyof typeof ROLES];
 
-// resolver level organization checker!
-export function hasValidOrganisation(ctx: FastifyRequest['ctx']) {
-  const isValid = ctx.organisationId
-    ? ctx.userOrganisations.some((org) => org.id === ctx.organisationId)
-    : false;
-  console.log('isvalid');
-  console.log(isValid);
-  return true;
-}
+export type ContextWithOrganisation = NonNullableField<
+  AuthenticatedContext,
+  'organisationId'
+>;
 
 // check if user is member of the organisation specified in x-organisation-id header
-export async function checkOrganisationMembership(ctx: AuthenticatedContext) {
-  const userOrganisations = await getUserOrganisations(ctx.db, ctx.user.id);
+export async function checkOrganisationMembership(
+  ctx: AuthenticatedContext
+): asserts ctx is ContextWithOrganisation {
+  const userOrganisations = await organisationService.getUserOrganisations(
+    ctx.db,
+    ctx.user.id
+  );
   const isMember = ctx.organisationId
     ? userOrganisations.some(
         (org) => org.organisation.id === ctx.organisationId
@@ -41,7 +40,7 @@ export async function checkOrganisationMembership(ctx: AuthenticatedContext) {
 }
 
 export function hasValidOrganisationRole(
-  ctx: FastifyRequest['ctx'],
+  ctx: AuthenticatedContext,
   ...roles: Role[]
 ) {
   const selectedOrganisation = ctx.userOrganisations.find(
