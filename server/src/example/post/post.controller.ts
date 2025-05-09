@@ -1,6 +1,6 @@
 import { checkOrganisationMembership } from '~/src/utils/authorisation';
 import * as postService from './post.service';
-import { AuthenticatedContext } from '~/setup/graphql/types';
+import { AuthenticatedContext } from '~/setup/context';
 
 export async function getPosts(
   ctx: AuthenticatedContext,

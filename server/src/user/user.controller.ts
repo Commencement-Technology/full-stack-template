@@ -1,4 +1,4 @@
-import { AuthenticatedContext } from '~/setup/graphql/types';
+import { AuthenticatedContext } from '~/setup/context';
 import { checkOrganisationMembership } from '../utils/authorisation';
 import * as userService from './user.service';
 import { GraphQlContext } from '~/setup/graphql/server';

@@ -1,4 +1,4 @@
-import { AuthenticatedContext } from '~/setup/graphql/types';
+import { AuthenticatedContext } from '~/setup/context';
 import { checkOrganisationMembership } from '../utils/authorisation';
 import * as organisationService from './organisation.service';
 
@@ -12,6 +12,7 @@ export async function getUserOrganisations(
   ctx: AuthenticatedContext,
   userId: string
 ) {
+  //tsekattu
   return await organisationService.getUserOrganisations(ctx.db, userId);
 }
 

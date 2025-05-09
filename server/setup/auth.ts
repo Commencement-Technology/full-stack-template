@@ -1,3 +1,4 @@
+import { FastifyReply, FastifyRequest, RouteGenericInterface } from 'fastify';
 import { fastifyPlugin } from 'fastify-plugin';
 import cookie from '@fastify/cookie';
 
@@ -5,6 +6,7 @@ import { type ServerInstance } from './server';
 import { getUserOrganisationsWithRoles } from '~/src/organisation/organisation.service';
 import { hasValidSession } from '~/src/utils/authentication';
 import { hasValidOrganisation } from '~/src/utils/authorisation';
+import { AuthenticatedRESTRequest } from './rest/types';
 
 export const authPlugin = fastifyPlugin(async (server: ServerInstance) => {
   // Adds cookie helpers to the server instance
@@ -91,8 +93,30 @@ export const authPlugin = fastifyPlugin(async (server: ServerInstance) => {
   // @ts-expect-error - `decorate` has type issues...
   server.decorate('authenticate', async (request, reply) => {
     // User is fully authenticated if they have a valid session and an organisation
-    if (!hasValidSession(request.ctx) || !hasValidOrganisation(request.ctx)) {
+    if (!hasValidSession(request.ctx)) {
       reply.code(401).send('Unauthorized');
     }
   });
 });
+
+/**
+ * Authenticate a REST api request. Use when defining new routes with `server.route` like so:
+ *
+ * server.route({
+ *   ...
+ *   handler: withAuth(async (request, reply) => {
+ *     ...
+ *   }),
+ * });
+ */
+export function withAuth<T extends RouteGenericInterface>(
+  handler: (req: AuthenticatedRESTRequest<T>, res: FastifyReply) => void
+) {
+  return async (request: FastifyRequest<T>, reply: FastifyReply) => {
+    if (!hasValidSession(request.ctx)) {
+      return reply.code(401).send('Unauthorized');
+    }
+
+    return handler(request as AuthenticatedRESTRequest<T>, reply);
+  };
+}

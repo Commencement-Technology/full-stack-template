@@ -1,10 +1,8 @@
+import { NonNullableFields } from '~/src/utils/types';
 import { GraphQlContext } from './server';
 
-export type AuthenticatedContext = NonNullableFields<
+/** GraphQL context that has been authenticated. */
+export type AuthenticatedGraphQLContext = NonNullableFields<
   GraphQlContext,
-  'user' | 'session' | 'userOrganisations'
+  'user' | 'session'
 >;
-
-type NonNullableFields<T, K extends keyof T = keyof T> = Omit<T, K> & {
-  [P in K]: NonNullable<T[P]>;
-};

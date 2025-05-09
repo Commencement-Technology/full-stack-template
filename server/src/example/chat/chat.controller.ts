@@ -1,6 +1,6 @@
 import { checkOrganisationMembership } from '~/src/utils/authorisation';
 import * as chatService from './chat.service';
-import { AuthenticatedContext } from '~/setup/graphql/types';
+import { AuthenticatedContext } from '~/setup/context';
 
 export async function getChatMessages(
   ctx: AuthenticatedContext,
