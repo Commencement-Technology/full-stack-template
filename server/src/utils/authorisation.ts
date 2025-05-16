@@ -1,4 +1,3 @@
-import { organisationService } from '../organisation/organisation.service';
 import { AuthenticatedContext } from '~/setup/context';
 import { throwApiError } from './error';
 import { NonNullableField } from './types';
@@ -17,19 +16,21 @@ export type ContextWithOrganisation = NonNullableField<
 >;
 
 // check if user is member of the organisation specified in x-organisation-id header
-export async function checkOrganisationMembership(
+export function checkOrganisationMembership(
   ctx: AuthenticatedContext
 ): asserts ctx is ContextWithOrganisation {
-  const userOrganisations = await organisationService.getUserOrganisations(
-    ctx.db,
-    ctx.user.id
-  );
-  const isMember = ctx.organisationId
-    ? userOrganisations.some(
-        (org) => org.organisation.id === ctx.organisationId
-      )
-    : false;
+  if (!ctx.organisationId) {
+    throwApiError({
+      originApi: ctx.originApi,
+      errorType: 'badRequest',
+      message: 'Missing organisationId in request header',
+    });
+    return; /** explicit return required for type guard to work */
+  }
 
+  const isMember = ctx.organisationId
+    ? ctx.userOrganisations.some((org) => org.id === ctx.organisationId)
+    : false;
   if (!isMember) {
     throwApiError({
       originApi: ctx.originApi,

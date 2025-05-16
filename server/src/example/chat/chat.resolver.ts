@@ -27,12 +27,7 @@ export function setupResolvers() {
       type: User,
       nullable: true,
       resolve: async (parent, _, ctx) => {
-        if (!parent.authorId) return null;
-
-        return userController.getOrgUser(ctx, {
-          id: parent.authorId,
-          organisationId: ctx.organisationId,
-        });
+        return userController.getOrgUser(ctx, parent.authorId);
       },
     })
   );

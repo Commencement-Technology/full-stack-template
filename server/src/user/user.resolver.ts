@@ -16,10 +16,7 @@ export function setupResolvers() {
       nullable: true,
       args: { id: t.arg.string() },
       resolve: async (_, args, ctx) => {
-        return userController.getOrgUser(ctx, {
-          id: args.id,
-          organisationId: ctx.organisationId,
-        });
+        return userController.getOrgUser(ctx, args.id);
       },
     })
   );
@@ -29,9 +26,7 @@ export function setupResolvers() {
       type: [User],
       args: { search: t.arg.string({ required: false }) },
       resolve: async (_, __, ctx) => {
-        return userController.getOrgUsers(ctx, {
-          organisationId: ctx.organisationId,
-        });
+        return userController.getOrgUsers(ctx);
       },
     })
   );

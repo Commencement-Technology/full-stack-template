@@ -7,24 +7,23 @@ import { GraphQLError } from '~/src/utils/error';
 import { postService } from './post.service';
 import { AuthenticatedContext } from '~/setup/context';
 
-async function getPosts(
-  ctx: AuthenticatedContext,
-  params: {
-    organisationId?: string | null;
-    search?: string | null;
-  }
-) {
+async function getPosts(ctx: AuthenticatedContext, search?: string | null) {
   await checkOrganisationMembership(ctx);
 
+  const params = {
+    organisationId: ctx.organisationId,
+    search,
+  };
   return await postService.getPosts(ctx.db, params);
 }
 
-async function getPost(
-  ctx: AuthenticatedContext,
-  params: { id: string; organisationId?: string | null }
-) {
+async function getPost(ctx: AuthenticatedContext, id: string) {
   await checkOrganisationMembership(ctx);
 
+  const params = {
+    organisationId: ctx.organisationId,
+    id,
+  };
   return await postService.getPost(ctx.db, params);
 }
 
@@ -34,7 +33,6 @@ async function createPost(
     title: string;
     content: string;
     authorId: string;
-    organisationId: string | null;
   }
 ) {
   await checkOrganisationMembership(ctx);
@@ -43,7 +41,10 @@ async function createPost(
     throw GraphQLError.forbidden();
   }
 
-  return await postService.createPost(ctx.db, values);
+  return await postService.createPost(ctx.db, {
+    ...values,
+    organisationId: ctx.organisationId,
+  });
 }
 
 export const postController = {

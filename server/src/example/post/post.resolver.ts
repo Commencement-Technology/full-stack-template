@@ -33,10 +33,7 @@ export function setupResolvers() {
       type: User,
       nullable: true,
       resolve: async (parent, _, ctx) => {
-        return userController.getOrgUser(ctx, {
-          id: parent.authorId,
-          organisationId: ctx.organisationId,
-        });
+        return userController.getOrgUser(ctx, parent.authorId);
       },
     })
   );
@@ -46,10 +43,7 @@ export function setupResolvers() {
       type: [Post],
       args: { search: t.arg.string({ required: false }) },
       resolve: async (_, args, ctx) => {
-        return postController.getPosts(ctx, {
-          ...args,
-          organisationId: ctx.organisationId,
-        });
+        return postController.getPosts(ctx, args.search);
       },
     })
   );
@@ -62,7 +56,6 @@ export function setupResolvers() {
         return postController.createPost(ctx, {
           ...args,
           authorId: ctx.user.id,
-          organisationId: ctx.organisationId,
         });
       },
     })
