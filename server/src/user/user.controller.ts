@@ -1,10 +1,10 @@
 import { AuthenticatedContext } from '~/setup/context';
+import { GraphQlContext } from '~/setup/graphql/types';
 import { checkOrganisationMembership } from '../utils/authorisation';
 import { userService } from './user.service';
-import { GraphQlContext } from '~/setup/graphql/server';
 
 async function getOrgUsers(ctx: AuthenticatedContext) {
-  await checkOrganisationMembership(ctx);
+  checkOrganisationMembership(ctx);
 
   return await userService.getOrgUsers(ctx.db, {
     organisationId: ctx.organisationId,
@@ -17,7 +17,7 @@ async function getOrgUser(
 ) {
   if (!id) return null;
 
-  await checkOrganisationMembership(ctx);
+  checkOrganisationMembership(ctx);
 
   return await userService.getOrgUser(ctx.db, {
     id,
