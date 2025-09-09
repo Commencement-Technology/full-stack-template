@@ -4,17 +4,17 @@
 #
 #    pip-compile
 #
-asgiref==3.3.1
+asgiref==3.9.1
     # via django
 debugpy==1.2.1
     # via -r requirements.in
-django-cors-headers==3.6.0
-    # via -r requirements.in
-django==3.1.5
+django==4.2.24
     # via
     #   -r requirements.in
     #   django-cors-headers
     #   djangorestframework
+django-cors-headers==3.6.0
+    # via -r requirements.in
 djangorestframework==3.12.2
     # via -r requirements.in
 json-log-formatter==0.3.0
@@ -25,7 +25,7 @@ pydantic==1.7.3
     # via -r requirements.in
 python-json-logger==2.0.1
     # via -r requirements.in
-pytz==2020.5
-    # via django
 sqlparse==0.4.1
     # via django
+typing-extensions==4.15.0
+    # via asgiref
