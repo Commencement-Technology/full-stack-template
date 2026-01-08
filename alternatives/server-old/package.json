@@ -21,8 +21,8 @@
   "dependencies": {
     "@apollo/server": "4.10.1",
     "@as-integrations/koa": "1.1.1",
-    "@aws-sdk/client-s3": "3.525.0",
-    "@aws-sdk/client-secrets-manager": "3.525.0",
+    "@aws-sdk/client-s3": "3.965.0",
+    "@aws-sdk/client-secrets-manager": "3.965.0",
     "@aws-sdk/s3-request-presigner": "3.525.0",
     "@graphql-tools/schema": "9.0.17",
     "@hapi/boom": "10.0.1",
